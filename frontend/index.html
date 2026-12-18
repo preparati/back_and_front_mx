@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект — чат поддержки</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Конспект — на главную">
+        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="8" fill="#1f47a8"/>
+          <path d="M19 10v44" stroke="#c63a2c" stroke-width="2.6"/>
+          <path d="M29 21h20M29 31h20M29 41h12" stroke="#f5f7f2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__name">Конспект</span>
+        <span class="brand__tag">онлайн-школа</span>
+      </a>
+
+      <div class="topbar__user" id="userPanel" hidden>
+        <span class="topbar__email" id="userEmail"></span>
+        <button class="link-btn" id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="auth" id="authView" aria-labelledby="authTitle">
+        <div class="auth__intro">
+          <h1 id="authTitle">Чат поддержки «Конспекта»</h1>
+          <p class="auth__lead">
+            Войдите, чтобы задать вопрос о курсе. Бот ответит сразу, а если понадобится —
+            подскажет контакт куратора.
+          </p>
+
+          <div class="auth__topics">
+            <p class="topics-title">Можно спросить про:</p>
+            <ul class="topic-list">
+              <li>Доступ к урокам и материалам</li>
+              <li>Дедлайны и домашние задания</li>
+              <li>Оплату и возврат</li>
+              <li>Сертификат и вебинары</li>
+              <li>Технические проблемы</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="auth__sheet">
+          <div class="tabs" role="tablist" aria-label="Вход или регистрация">
+            <button class="tab is-active" id="loginTab" type="button" role="tab" aria-selected="true" data-mode="login">Вход</button>
+            <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false" data-mode="register">Регистрация</button>
+          </div>
+
+          <form class="form" id="authForm">
+            <label class="field">
+              <span>Email</span>
+              <input id="emailInput" name="email" type="email" autocomplete="email" placeholder="student@example.com" required>
+            </label>
+            <label class="field">
+              <span>Пароль</span>
+              <input id="passwordInput" name="password" type="password" autocomplete="current-password" placeholder="Минимум 6 символов" minlength="6" maxlength="72" required>
+            </label>
+            <p class="form__error" id="authError" role="alert" hidden></p>
+            <button class="btn btn--primary btn--block" id="authSubmit" type="submit">Войти</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="chat" id="chatView" aria-label="Чат со службой поддержки" hidden>
+        <aside class="chat__aside">
+          <h2 class="aside__title">С чем помочь?</h2>
+          <ul class="prompts">
+            <li><button class="prompt" type="button" data-prompt="Не вижу уроки в личном кабинете">Доступ к урокам</button></li>
+            <li><button class="prompt" type="button" data-prompt="Не успеваю сдать задание к дедлайну">Дедлайн</button></li>
+            <li><button class="prompt" type="button" data-prompt="Хочу вернуть оплату за курс">Возврат оплаты</button></li>
+            <li><button class="prompt" type="button" data-prompt="Когда будет готов сертификат?">Сертификат</button></li>
+            <li><button class="prompt" type="button" data-prompt="Где найти запись вебинара?">Вебинары</button></li>
+            <li><button class="prompt" type="button" data-prompt="Видео в уроке не загружается">Техника</button></li>
+          </ul>
+          <div class="aside__contact">
+            <p>Бот не помог?</p>
+            <a href="mailto:help@konspekt.school">help@konspekt.school</a>
+          </div>
+        </aside>
+
+        <div class="chat__main">
+          <header class="chat__header">
+            <h2>Чат поддержки</h2>
+            <div class="chat__controls">
+              <span class="status"><span class="status__dot" aria-hidden="true"></span>на связи</span>
+              <button class="btn btn--ghost btn--sm" id="clearBtn" type="button" title="Начать новый диалог">Очистить</button>
+            </div>
+          </header>
+
+          <div class="messages" id="messages" role="log" aria-live="polite" tabindex="0"></div>
+          <p class="typing" id="typing" hidden>Бот печатает…</p>
+          <p class="form__error form__error--chat" id="chatError" role="alert" hidden></p>
+
+          <form class="composer" id="chatForm">
+            <label class="sr-only" for="messageInput">Сообщение</label>
+            <textarea id="messageInput" name="message" rows="1" maxlength="2000" placeholder="Напишите сообщение…" autocomplete="off"></textarea>
+            <button class="btn btn--primary" id="sendBtn" type="submit">Отправить</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>«Конспект» — онлайн-школа</span>
+      <a href="mailto:help@konspekt.school">help@konspekt.school</a>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
